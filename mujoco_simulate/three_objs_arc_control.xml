@@ -1,0 +1,171 @@
+<mujoco model="three_objs_arc_control">
+  <option timestep="0.002" gravity="0 0 -9.81" iterations="100" ls_iterations="50" />
+
+  <worldbody>
+    <!-- 地面 -->
+    <geom name="floor" type="plane" pos="0 0 0" size="5 5 0.1" rgba="0.9 0.9 0.9 1" />
+
+    <!-- 光源/相机（可选，方便看） -->
+    <light pos="0 0 2" dir="0 0 -1" diffuse="1 1 1" />
+    <camera name="cam" pos="0.9 -1.4 0.8" xyaxes="0.8 0.6 0  -0.25 0.35 0.9" />
+
+    <!-- 一个隐藏的“UI 关节”，只为了让 viewer 生成滑条 -->
+    <body name="ui" pos="0 0 -10">
+      <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-6 1e-6 1e-6" />
+      <joint name="ui_hinge" type="hinge" axis="0 0 1" limited="false" />
+    </body>
+
+    <!-- 三个可动盒子：必须 free joint 才能跟随 mocap -->
+    <body name="obj1" pos="0 0 0.30">
+      <joint type="free" damping="0.2" />
+      <geom type="box" size="0.04 0.04 0.04" mass="0.2" rgba="1 0 0 1" />
+      <site name="obj1_p" pos="0 0 0" size="0.004" rgba="1 1 0 1" />
+    </body>
+
+    <body name="obj2" pos="0 0 0.35">
+      <joint type="free" damping="0.2" />
+      <geom type="box" size="0.04 0.04 0.04" mass="0.2" rgba="0 0 1 1" />
+      <site name="obj2_p" pos="0 0 0" size="0.004" rgba="1 1 0 1" />
+    </body>
+
+    <body name="obj3" pos="0 0 0.40">
+      <joint type="free" damping="0.2" />
+      <geom type="box" size="0.04 0.04 0.04" mass="0.2" rgba="1 0 1 1" />
+      <site name="obj3_p" pos="0 0 0" size="0.004" rgba="1 1 0 1" />
+    </body>
+
+    <!-- 3 个 mocap 目标点（Python 每帧改 m1/m2/m3 的位置） -->
+    <body name="m1" mocap="true" pos="0 0 0">
+      <site name="m1_p" pos="0 0 0" size="0.004" rgba="0 1 0 1" />
+    </body>
+    <body name="m2" mocap="true" pos="0 0 0">
+      <site name="m2_p" pos="0 0 0" size="0.004" rgba="0 1 0 1" />
+    </body>
+    <body name="m3" mocap="true" pos="0 0 0">
+      <site name="m3_p" pos="0 0 0" size="0.004" rgba="0 1 0 1" />
+    </body>
+
+    <!-- 曲线采样点：25 个 mocap 点（用 tendon 串起来显示曲线） -->
+    <body name="c0" mocap="true" pos="0 0 0">
+      <site name="c0_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c1" mocap="true" pos="0 0 0">
+      <site name="c1_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c2" mocap="true" pos="0 0 0">
+      <site name="c2_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c3" mocap="true" pos="0 0 0">
+      <site name="c3_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c4" mocap="true" pos="0 0 0">
+      <site name="c4_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c5" mocap="true" pos="0 0 0">
+      <site name="c5_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c6" mocap="true" pos="0 0 0">
+      <site name="c6_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c7" mocap="true" pos="0 0 0">
+      <site name="c7_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c8" mocap="true" pos="0 0 0">
+      <site name="c8_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c9" mocap="true" pos="0 0 0">
+      <site name="c9_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c10" mocap="true" pos="0 0 0">
+      <site name="c10_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c11" mocap="true" pos="0 0 0">
+      <site name="c11_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c12" mocap="true" pos="0 0 0">
+      <site name="c12_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c13" mocap="true" pos="0 0 0">
+      <site name="c13_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c14" mocap="true" pos="0 0 0">
+      <site name="c14_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c15" mocap="true" pos="0 0 0">
+      <site name="c15_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c16" mocap="true" pos="0 0 0">
+      <site name="c16_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c17" mocap="true" pos="0 0 0">
+      <site name="c17_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c18" mocap="true" pos="0 0 0">
+      <site name="c18_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c19" mocap="true" pos="0 0 0">
+      <site name="c19_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c20" mocap="true" pos="0 0 0">
+      <site name="c20_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c21" mocap="true" pos="0 0 0">
+      <site name="c21_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c22" mocap="true" pos="0 0 0">
+      <site name="c22_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c23" mocap="true" pos="0 0 0">
+      <site name="c23_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+    <body name="c24" mocap="true" pos="0 0 0">
+      <site name="c24_p" pos="0 0 0" size="0.0005" rgba="0 0.6 0 1" />
+    </body>
+  </worldbody>
+
+  <!-- weld：把每个盒子的体心点“钉”到对应 mocap 点上 -->
+  <equality>
+    <weld site1="obj1_p" site2="m1_p" solref="0.002 1" solimp="0.9 0.95 0.001" />
+    <weld site1="obj2_p" site2="m2_p" solref="0.002 1" solimp="0.9 0.95 0.001" />
+    <weld site1="obj3_p" site2="m3_p" solref="0.002 1" solimp="0.9 0.95 0.001" />
+  </equality>
+
+  <!-- tendon：把采样点串起来显示“整条曲线” -->
+  <tendon>
+    <spatial name="curve_vis" width="0.01" rgba="0 0.7 0 1">
+      <site site="c0_p" />
+      <site site="c1_p" />
+      <site site="c2_p" />
+      <site site="c3_p" />
+      <site site="c4_p" />
+      <site site="c5_p" />
+      <site site="c6_p" />
+      <site site="c7_p" />
+      <site site="c8_p" />
+      <site site="c9_p" />
+      <site site="c10_p" />
+      <site site="c11_p" />
+      <site site="c12_p" />
+      <site site="c13_p" />
+      <site site="c14_p" />
+      <site site="c15_p" />
+      <site site="c16_p" />
+      <site site="c17_p" />
+      <site site="c18_p" />
+      <site site="c19_p" />
+      <site site="c20_p" />
+      <site site="c21_p" />
+      <site site="c22_p" />
+      <site site="c23_p" />
+      <site site="c24_p" />
+    </spatial>
+  </tendon>
+
+  <actuator>
+    <!-- 这个滑条值我们在 Python 里当“中心角 Δθ（度）”来解释 -->
+    <motor name="arc_angle_deg" joint="ui_hinge"
+      gear="0"
+      ctrllimited="true" ctrlrange="0 60"  />
+  </actuator>
+
+</mujoco>
